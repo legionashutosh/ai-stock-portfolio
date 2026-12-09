@@ -177,7 +177,7 @@ p { margin: 0 0 1em; }
 .site-footer a { text-decoration: none; } .site-footer a:hover { color: var(--ink); }
 
 /* Lightbox */
-dialog.lb { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: color-mix(in srgb, var(--paper) 97%, transparent); color: var(--ink); }
+dialog.lb { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: var(--paper); color: var(--ink); }
 dialog.lb::backdrop { background: rgb(0 0 0 / .5); }
 .lb-inner { height: 100%; display: grid; grid-template-rows: auto 1fr auto; padding: 1rem clamp(1rem, 3vw, 2.5rem) 1.2rem; gap: 1rem; }
 .lb-top, .lb-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .85rem; }
