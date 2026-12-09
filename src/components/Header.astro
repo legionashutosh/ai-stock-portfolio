@@ -1,0 +1,21 @@
+---
+import { site } from '../config/site';
+import { href } from '../lib/images';
+const path = Astro.url.pathname;
+const links = [
+  { label: 'Portfolio', to: '/portfolio/' },
+  { label: 'Collections', to: '/#collections' },
+  { label: 'About', to: '/about/' },
+  { label: 'Contact', to: '/#contact' },
+];
+const current = (to: string) => !to.includes('#') && path.startsWith(href(to));
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={href('/')} aria-label={`${site.name} — home`}>{site.name}<span>AI Stock</span></a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      {links.map((l) => <a href={href(l.to)} aria-current={current(l.to) ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+  </div>
+</header>

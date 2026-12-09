@@ -1,0 +1,15 @@
+{
+  "title": "Placeholder — 3D Renderings 2",
+  "description": "Layout preview for the 3D Renderings collection. This is a neutral placeholder, not a finished image.",
+  "category": "3d-renderings",
+  "keywords": [
+    "placeholder",
+    "layout preview",
+    "3d renderings"
+  ],
+  "image": "./placeholder-3d-renderings-2.jpg",
+  "alt": "Neutral placeholder tile for the 3D Renderings collection",
+  "aiGenerated": false,
+  "featured": false,
+  "placeholder": true
+}

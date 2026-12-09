@@ -1,0 +1,15 @@
+{
+  "title": "Placeholder — Nature & Landscapes 1",
+  "description": "Layout preview for the Nature & Landscapes collection. This is a neutral placeholder, not a finished image.",
+  "category": "nature-landscapes",
+  "keywords": [
+    "placeholder",
+    "layout preview",
+    "nature & landscapes"
+  ],
+  "image": "./placeholder-nature-landscapes-1.jpg",
+  "alt": "Neutral placeholder tile for the Nature & Landscapes collection",
+  "aiGenerated": false,
+  "featured": true,
+  "placeholder": true
+}

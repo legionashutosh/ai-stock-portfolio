@@ -1,0 +1,16 @@
+---
+import { site } from '../config/site';
+import { href } from '../lib/images';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© {year} {site.name}. All images are AI-generated and disclosed as such.</p>
+    <nav aria-label="Footer">
+      <a href={href('/portfolio/')}>Portfolio</a>
+      <a href={href('/about/')}>About</a>
+      <a href={href('/#contact')}>Contact</a>
+      <a href={href('/sitemap-index.xml')}>Sitemap</a>
+    </nav>
+  </div>
+</footer>

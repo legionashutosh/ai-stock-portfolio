@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import type { PortfolioItem } from '../lib/images';
+import { href } from '../lib/images';
+
+interface Props { items: PortfolioItem[]; eager?: number; id?: string }
+const { items, eager = 4, id } = Astro.props;
+const sizes = '(min-width: 1200px) 25vw, (min-width: 800px) 33vw, (min-width: 421px) 50vw, 100vw';
+---
+<ul class="masonry" id={id}>
+  {items.map((it, i) => {
+    const text = [it.title, it.description, it.categoryTitle, ...it.keywords].join(' ').toLowerCase();
+    const w = 800;
+    const h = Math.round((w * it.height) / it.width);
+    return (
+      <li data-cat={it.category} data-text={text}>
+        <a
+          class="tile"
+          href={href(`/image/${it.slug}/`)}
+          data-lb
+          data-large={it.large}
+          data-title={it.title}
+          data-cat={it.categoryTitle}
+          data-alt={it.alt}
+          data-placeholder={String(it.placeholder)}
+          aria-label={`${it.title} — open preview`}
+        >
+          <Image
+            src={it.src}
+            alt={it.alt}
+            width={w}
+            height={h}
+            widths={[400, 640, 800, 1100]}
+            sizes={sizes}
+            format="webp"
+            quality={72}
+            loading={i < eager ? 'eager' : 'lazy'}
+            fetchpriority={i < eager ? 'high' : 'auto'}
+            decoding="async"
+            layout="constrained"
+          />
+          {it.placeholder && <span class="badge">Placeholder</span>}
+          <span class="cap">{it.title}</span>
+        </a>
+      </li>
+    );
+  })}
+</ul>

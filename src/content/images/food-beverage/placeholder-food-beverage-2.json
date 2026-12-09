@@ -1,0 +1,15 @@
+{
+  "title": "Placeholder — Food & Beverage 2",
+  "description": "Layout preview for the Food & Beverage collection. This is a neutral placeholder, not a finished image.",
+  "category": "food-beverage",
+  "keywords": [
+    "placeholder",
+    "layout preview",
+    "food & beverage"
+  ],
+  "image": "./placeholder-food-beverage-2.jpg",
+  "alt": "Neutral placeholder tile for the Food & Beverage collection",
+  "aiGenerated": false,
+  "featured": false,
+  "placeholder": true
+}

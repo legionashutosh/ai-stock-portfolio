@@ -1,0 +1,15 @@
+{
+  "title": "Placeholder — Product Photography 1",
+  "description": "Layout preview for the Product Photography collection. This is a neutral placeholder, not a finished image.",
+  "category": "product-photography",
+  "keywords": [
+    "placeholder",
+    "layout preview",
+    "product photography"
+  ],
+  "image": "./placeholder-product-photography-1.jpg",
+  "alt": "Neutral placeholder tile for the Product Photography collection",
+  "aiGenerated": false,
+  "featured": true,
+  "placeholder": true
+}

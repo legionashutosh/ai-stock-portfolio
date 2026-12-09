@@ -1,0 +1,15 @@
+{
+  "title": "Placeholder — Interior Design 1",
+  "description": "Layout preview for the Interior Design collection. This is a neutral placeholder, not a finished image.",
+  "category": "interior-design",
+  "keywords": [
+    "placeholder",
+    "layout preview",
+    "interior design"
+  ],
+  "image": "./placeholder-interior-design-1.jpg",
+  "alt": "Neutral placeholder tile for the Interior Design collection",
+  "aiGenerated": false,
+  "featured": true,
+  "placeholder": true
+}

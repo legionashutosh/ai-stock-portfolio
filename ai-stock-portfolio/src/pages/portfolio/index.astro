@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import { categories } from '../../config/categories';
+import { getPortfolio, href } from '../../lib/images';
+const all = await getPortfolio();
+---
+<Base title="Portfolio" description="Browse the full library of original AI-generated stock images, filterable by category and searchable by keyword.">
+  <div class="wrap">
+    <header class="page-title">
+      <p class="eyebrow">Portfolio</p>
+      <h1>The full library</h1>
+      <p>Search by subject or keyword, or filter by category. Select any image for a large preview.</p>
+    </header>
+
+    <div class="toolbar">
+      <label class="search"><span class="eyebrow" style="white-space:nowrap">Search</span>
+        <input type="search" id="q" placeholder="e.g. coffee, sunrise, office…" autocomplete="off" />
+      </label>
+      <div class="chips" role="group" aria-label="Filter by category">
+        <button class="chip" type="button" data-cat="" aria-pressed="true">All ({all.length})</button>
+        {categories.map((c) => {
+          const n = all.filter((i) => i.category === c.slug).length;
+          return <button class="chip" type="button" data-cat={c.slug} aria-pressed="false">{c.title} ({n})</button>;
+        })}
+      </div>
+      <p class="count" id="count" role="status" aria-live="polite"></p>
+    </div>
+
+    {all.some((i) => i.placeholder) && (
+      <p class="notice"><strong>Preview layout.</strong> Images tagged “Placeholder” are neutral stand-ins, not finished work.</p>
+    )}
+    {all.length ? <Gallery items={all} eager={4} id="grid" /> : <div class="empty"><h3>No images yet.</h3><p>Add images as described in the README.</p></div>}
+    <div class="empty" id="none" hidden><h3>Nothing matches.</h3><p>Try a different keyword or <a href={href('/portfolio/')}>clear the filters</a>.</p></div>
+  </div>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const q = document.getElementById('q') as HTMLInputElement;
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+    const count = document.getElementById('count')!;
+    const none = document.getElementById('none')!;
+    const params = new URLSearchParams(location.search);
+    let cat = params.get('c') || '';
+    q.value = params.get('q') || '';
+
+    function apply() {
+      const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      grid?.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        const ok = (!cat || li.dataset.cat === cat) && terms.every((t) => li.dataset.text!.includes(t));
+        li.hidden = !ok;
+        if (ok) shown++;
+      });
+      chips.forEach((c) => c.setAttribute('aria-pressed', String((c.dataset.cat || '') === cat)));
+      count.textContent = `${shown} ${shown === 1 ? 'image' : 'images'}`;
+      none.hidden = shown > 0 || !grid;
+      const p = new URLSearchParams();
+      if (cat) p.set('c', cat);
+      if (q.value) p.set('q', q.value);
+      history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+    }
+    q.addEventListener('input', apply);
+    chips.forEach((c) => c.addEventListener('click', () => { cat = c.dataset.cat || ''; apply(); }));
+    apply();
+  </script>
+</Base>

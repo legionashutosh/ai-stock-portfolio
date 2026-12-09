@@ -1,0 +1,15 @@
+{
+  "title": "Placeholder — Fashion & Beauty 1",
+  "description": "Layout preview for the Fashion & Beauty collection. This is a neutral placeholder, not a finished image.",
+  "category": "fashion-beauty",
+  "keywords": [
+    "placeholder",
+    "layout preview",
+    "fashion & beauty"
+  ],
+  "image": "./placeholder-fashion-beauty-1.jpg",
+  "alt": "Neutral placeholder tile for the Fashion & Beauty collection",
+  "aiGenerated": false,
+  "featured": true,
+  "placeholder": true
+}

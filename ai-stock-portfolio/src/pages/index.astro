@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import { site } from '../config/site';
+import { getPortfolio, countsByCategory, href } from '../lib/images';
+
+const all = await getPortfolio();
+const featured = (all.filter((i) => i.featured).length ? all.filter((i) => i.featured) : all).slice(0, 12);
+const heroImgs = featured.slice(0, 3);
+const cols = countsByCategory(all);
+const { contact } = site;
+const anyPlaceholder = all.some((i) => i.placeholder);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">{site.hero.eyebrow}</p>
+        <h1>{site.hero.headline}</h1>
+        <p class="lead">{site.hero.intro}</p>
+        <div class="actions">
+          <a class="btn" href={href('/portfolio/')}>View portfolio</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      {heroImgs.length > 0 && (
+        <div class="hero-art" aria-label="Featured images">
+          {heroImgs.map((it, i) => (
+            <figure class={['a', 'b', 'c'][i]}>
+              <Image src={it.src} alt={it.alt} width={i === 0 ? 700 : 500} height={i === 0 ? 930 : 500}
+                widths={[320, 500, 700]} sizes="(min-width: 900px) 25vw, 50vw" format="webp" quality={74}
+                loading="eager" fetchpriority="high" layout="constrained" />
+              {it.placeholder && <span class="badge">Placeholder</span>}
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section" id="collections" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Collections</p><h2 style="margin-top:1rem">Twelve categories,<br />one consistent standard.</h2></div>
+        <a class="link-arrow" href={href('/portfolio/')}>Browse everything →</a>
+      </div>
+      <ol class="index reveal">
+        {cols.map((c, i) => (
+          <li>
+            <a href={href(`/portfolio/${c.slug}/`)}>
+              <span class="n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="t">{c.title}<small>{c.blurb}</small></span>
+              <span class="c">{c.items.length} {c.items.length === 1 ? 'image' : 'images'}</span>
+              <span class="thumb">
+                {c.items[0] && <Image src={c.items[0].src} alt="" width={176} height={132} format="webp" quality={60} loading="lazy" layout="fixed" />}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Selected work</p><h2 style="margin-top:1rem">From the library</h2></div>
+        <a class="link-arrow" href={href('/portfolio/')}>See the full portfolio →</a>
+      </div>
+      {anyPlaceholder && (
+        <p class="notice"><strong>Preview layout.</strong> Images tagged “Placeholder” are neutral stand-ins showing how the portfolio will look. They are not finished work.</p>
+      )}
+      {featured.length ? <Gallery items={featured} eager={0} /> : (
+        <div class="empty"><h3>The first images are on their way.</h3><p>This portfolio is being prepared. Check back soon.</p></div>
+      )}
+    </div>
+  </section>
+
+  <section class="section" id="about" style="background:var(--paper-2)">
+    <div class="wrap split">
+      <div class="reveal"><p class="eyebrow">About</p><h2 style="margin-top:1rem">{site.about.heading}</h2></div>
+      <div class="prose reveal">
+        {site.about.paragraphs.map((p) => <p class:list={{ 'edit-me': p.startsWith('EDIT ME') }}>{p}</p>)}
+        <p style="font-size:.95rem">{site.about.disclosure}</p>
+        <a class="link-arrow" href={href('/about/')}>More about this portfolio →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2>Let’s talk about licensing or a commission.</h2>
+      <p>{contact.note}</p>
+      {contact.email
+        ? <p><a class="mail" href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        : <p style="opacity:.6;font-size:.9rem">Contact email not set yet — add it in <code>src/config/site.ts</code>.</p>}
+      <div class="links">
+        {contact.website && <a href={contact.website} rel="me noopener">Website</a>}
+        {contact.social.map((s) => <a href={s.url} rel="me noopener" target="_blank">{s.label}</a>)}
+        {site.platforms.map((s) => <a href={s.url} rel="noopener" target="_blank">{s.label}</a>)}
+      </div>
+    </div>
+  </section>
+</Base>
